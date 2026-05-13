@@ -2,9 +2,9 @@ import ProgressBar from './ProgressBar';
 
 function Sidebar({ overallProgress, readCount, totalTopics, onReset }) {
   return (
-    <aside className="sticky top-24 hidden max-h-[calc(100vh-4rem)] w-full max-w-sm space-y-4 self-start lg:block">
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft dark:border-slate-700 dark:bg-slate-900">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sky-600">Overall progress</p>
+    <aside className="w-full space-y-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-4rem)] lg:max-w-sm lg:self-start">
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-soft dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-600 sm:text-sm sm:tracking-[0.2em]">Overall progress</p>
         <div className="mt-5 flex items-end justify-between gap-4">
           <div>
             <p className="text-4xl font-semibold text-slate-900 dark:text-slate-100">{overallProgress}%</p>
@@ -17,7 +17,7 @@ function Sidebar({ overallProgress, readCount, totalTopics, onReset }) {
         <button
           type="button"
           onClick={onReset}
-          className="mt-5 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+          className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-4 text-center text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
           Reset all progress
         </button>

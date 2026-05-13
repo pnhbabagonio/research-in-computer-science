@@ -40,13 +40,13 @@ function TopicPage() {
 
   if (!chapter || !topic) {
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-12 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-10 shadow-soft dark:border-slate-700 dark:bg-slate-900">
+      <div className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 dark:bg-slate-950 dark:text-slate-100 sm:py-12">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-700 dark:bg-slate-900 sm:p-10">
           <p className="text-xl font-semibold">Topic not found</p>
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="mt-6 rounded-2xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
+            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-2xl bg-sky-600 px-5 text-center text-sm font-semibold text-white transition hover:bg-sky-700 sm:w-auto"
           >
             Back to dashboard
           </button>
@@ -59,41 +59,41 @@ function TopicPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-6xl px-3 py-5 sm:px-6 sm:py-8">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-center text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 sm:w-auto"
         >
           <ArrowLeft size={16} /> Back to dashboard
         </button>
 
-        <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-8 shadow-soft dark:border-slate-700 dark:bg-slate-900">
+        <div className="mt-5 rounded-3xl border border-slate-200 bg-white p-4 shadow-soft dark:border-slate-700 dark:bg-slate-900 sm:mt-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm uppercase tracking-[0.2em] text-sky-600">{chapter.title}</p>
-              <h1 className="mt-3 text-3xl font-semibold text-slate-950 dark:text-slate-100">{topic.title}</h1>
+            <div className="min-w-0">
+              <p className="break-words text-xs uppercase tracking-[0.16em] text-sky-600 sm:text-sm sm:tracking-[0.2em]">{chapter.title}</p>
+              <h1 className="mt-3 break-words text-2xl font-semibold leading-tight text-slate-950 dark:text-slate-100 sm:text-3xl">{topic.title}</h1>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setTopicRead(topic.id, !isRead)}
-                className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-center text-sm font-semibold text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 sm:w-auto"
               >
                 <CheckCircle size={16} /> {isRead ? 'Mark unread' : 'Mark read'}
               </button>
             </div>
           </div>
 
-          <div className="mt-8 space-y-4 leading-7 text-slate-700 dark:text-slate-200" dangerouslySetInnerHTML={{ __html: topic.content }} />
+          <div className="mt-8 space-y-4 overflow-x-auto break-words leading-7 text-slate-700 dark:text-slate-200" dangerouslySetInnerHTML={{ __html: topic.content }} />
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-3">
+          <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
               {previousTopicInfo && (
                 <button
                   type="button"
                   onClick={() => navigate(`/topic/${previousTopicInfo.chapter.id}/${previousTopicInfo.topic.id}`)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-center text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 lg:w-auto"
                 >
                   <ArrowLeft size={16} /> Previous Topic
                 </button>
@@ -103,7 +103,7 @@ function TopicPage() {
                 <button
                   type="button"
                   onClick={() => navigate(`/topic/${nextTopicInfo.chapter.id}/${nextTopicInfo.topic.id}`)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-center text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 lg:w-auto"
                 >
                   Next Topic <ArrowRight size={16} />
                 </button>
@@ -112,7 +112,7 @@ function TopicPage() {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-center text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 lg:w-auto"
             >
               Back to dashboard
             </button>

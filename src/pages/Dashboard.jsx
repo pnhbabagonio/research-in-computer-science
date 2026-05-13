@@ -30,11 +30,11 @@ function Dashboard() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Header />
-      <main className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:items-start">
-        <div className="flex-1 space-y-6">
+      <main className="mx-auto flex max-w-7xl flex-col gap-5 px-3 py-4 sm:gap-6 sm:px-6 sm:py-6 lg:flex-row lg:items-start">
+        <div className="min-w-0 flex-1 space-y-5 sm:space-y-6">
           <SearchFilter query={query} onQueryChange={setQuery} filter={filter} onFilterChange={setFilter} />
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft dark:border-slate-700 dark:bg-slate-900">
+          <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-soft dark:border-slate-700 dark:bg-slate-900 sm:p-5">
             <p className="text-sm text-slate-500 dark:text-slate-400">Showing {visibleTopicCount} topic{visibleTopicCount === 1 ? '' : 's'} across {reviewerData.chapters.length} chapter{reviewerData.chapters.length === 1 ? '' : 's'}.</p>
           </div>
 
@@ -47,7 +47,7 @@ function Dashboard() {
           <QuizSection />
 
           {visibleTopicCount === 0 && (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400">
+            <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400 sm:p-8">
               <p className="text-lg font-semibold">No topics found</p>
               <p className="mt-2 text-sm">Try updating your search terms or filter selection.</p>
             </div>

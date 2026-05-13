@@ -38,9 +38,9 @@ function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-8 shadow-soft dark:border-slate-700 dark:bg-slate-900">
-        <h1 className="text-3xl font-semibold">Admin topic snippet generator</h1>
+    <div className="min-h-screen bg-slate-50 px-3 py-6 text-slate-900 dark:bg-slate-950 dark:text-slate-100 sm:px-4 sm:py-10">
+      <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-4 shadow-soft dark:border-slate-700 dark:bg-slate-900 sm:p-8">
+        <h1 className="break-words text-2xl font-semibold leading-tight sm:text-3xl">Admin topic snippet generator</h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Use this form to create a JSON topic object for `reviewerData.js`. The result will copy to your clipboard.
         </p>
@@ -82,15 +82,15 @@ function AdminPage() {
             />
           </label>
 
-          <div className="flex flex-wrap gap-3">
-            <button type="submit" className="rounded-2xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
+            <button type="submit" className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-sky-600 px-5 text-center text-sm font-semibold text-white transition hover:bg-sky-700 sm:w-auto">
               Generate snippet
             </button>
             <button
               type="button"
               onClick={copyToClipboard}
               disabled={!snippet}
-              className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="inline-flex h-12 w-full items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 text-center text-sm font-semibold text-slate-900 transition disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-auto"
             >
               Copy snippet
             </button>
@@ -99,7 +99,7 @@ function AdminPage() {
 
         {snippet && (
           <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-950">
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">JSON snippet</p>
               {copied && <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-900/40 dark:text-sky-200">Copied</span>}
             </div>

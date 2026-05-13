@@ -14,8 +14,15 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body,
+#root {
+  min-width: 0;
+}
+
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
+  overflow-x: hidden;
 }
 
 body.dark {
@@ -27,6 +34,27 @@ input,
 select,
 textarea {
   @apply font-sans;
+  max-width: 100%;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+img,
+video,
+canvas,
+table {
+  max-width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  word-break: break-word;
 }
 
 ::selection {
