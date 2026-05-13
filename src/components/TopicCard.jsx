@@ -1,7 +1,7 @@
-import { CheckCircle, Eye, ArrowRight } from 'lucide-react';
+import { CheckCircle, Eye } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-function TopicCard({ chapterId, topic, isRead, onToggleRead, nextTopic, nextChapter }) {
+function TopicCard({ chapterId, topic, isRead, onToggleRead }) {
   const navigate = useNavigate();
   const containerClass = isRead
     ? 'rounded-3xl border border-sky-200 bg-sky-50/80 p-4 shadow-sm transition dark:border-sky-400/40 dark:bg-sky-900/10'
@@ -35,15 +35,6 @@ function TopicCard({ chapterId, topic, isRead, onToggleRead, nextTopic, nextChap
           >
             <Eye size={16} /> View
           </button>
-          {nextTopic && nextChapter && (
-            <button
-              type="button"
-              onClick={() => navigate(`/topic/${nextChapter.id}/${nextTopic.id}`)}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
-            >
-              <ArrowRight size={16} /> Next
-            </button>
-          )}
         </div>
       </div>
     </div>

@@ -39,33 +39,15 @@ function ChapterAccordion({ chapter, filter, query, readMap, onToggleRead }) {
       {open && (
         <div className="mt-5 space-y-4">
           {filteredTopics.length > 0 ? (
-            filteredTopics.map((topic) => {
-              const topicIndex = chapter.topics.findIndex((t) => t.id === topic.id);
-              let nextTopic = null;
-              let nextChapter = null;
-              if (topicIndex < chapter.topics.length - 1) {
-                nextTopic = chapter.topics[topicIndex + 1];
-                nextChapter = chapter;
-              } else if (chapterIndex < reviewerData.chapters.length - 1) {
-                nextChapter = reviewerData.chapters[chapterIndex + 1];
-                nextTopic = nextChapter.topics[0];
-              } else {
-                // Last topic of last chapter, loop to first
-                nextChapter = reviewerData.chapters[0];
-                nextTopic = nextChapter.topics[0];
-              }
-              return (
-                <TopicCard
-                  key={topic.id}
-                  chapterId={chapter.id}
-                  topic={topic}
-                  isRead={Boolean(readMap[topic.id])}
-                  onToggleRead={onToggleRead}
-                  nextTopic={nextTopic}
-                  nextChapter={nextChapter}
-                />
-              );
-            })
+            filteredTopics.map((topic) => (
+              <TopicCard
+                key={topic.id}
+                chapterId={chapter.id}
+                topic={topic}
+                isRead={Boolean(readMap[topic.id])}
+                onToggleRead={onToggleRead}
+              />
+            ))
           ) : (
             <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400">
               No topics match the current filters.

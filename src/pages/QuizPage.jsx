@@ -6,12 +6,12 @@ import { ArrowLeft } from 'lucide-react';
 function QuizPage() {
   const { quizId } = useParams();
   const navigate = useNavigate();
-  const quiz = reviewerData.quizzes.find((item) => item.id === quizId);
+  const quiz = reviewerData.quizzes.find((item) => item?.id === quizId);
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
   const score = useMemo(() => {
-    if (!submitted) return 0;
+    if (!submitted || !quiz) return 0;
     return quiz.questions.reduce((count, question, index) => {
       const selected = answers[index];
       return selected === question.answerIndex ? count + 1 : count;

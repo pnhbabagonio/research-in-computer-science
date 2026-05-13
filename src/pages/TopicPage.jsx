@@ -2,7 +2,7 @@ import { useContext, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ProgressContext } from '../contexts/ProgressContext';
 import { reviewerData } from '../data/reviewerData';
-import { ArrowLeft, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
 
 function TopicPage() {
   const { chapterId, topicId } = useParams();
@@ -11,6 +11,26 @@ function TopicPage() {
 
   const chapter = reviewerData.chapters.find((item) => item.id === chapterId);
   const topic = chapter?.topics.find((item) => item.id === topicId);
+  const chapterIndex = reviewerData.chapters.findIndex((item) => item.id === chapterId);
+  const topicIndex = chapter ? chapter.topics.findIndex((item) => item.id === topicId) : -1;
+
+  const previousTopicInfo = (() => {
+    if (!chapter || topicIndex < 0) return null;
+    if (topicIndex > 0) {
+      return { chapter, topic: chapter.topics[topicIndex - 1] };
+    }
+    const prevChapter = reviewerData.chapters[chapterIndex - 1] ?? reviewerData.chapters[reviewerData.chapters.length - 1];
+    return prevChapter ? { chapter: prevChapter, topic: prevChapter.topics[prevChapter.topics.length - 1] } : null;
+  })();
+
+  const nextTopicInfo = (() => {
+    if (!chapter || topicIndex < 0) return null;
+    if (topicIndex < chapter.topics.length - 1) {
+      return { chapter, topic: chapter.topics[topicIndex + 1] };
+    }
+    const nextChapter = reviewerData.chapters[chapterIndex + 1] ?? reviewerData.chapters[0];
+    return nextChapter ? { chapter: nextChapter, topic: nextChapter.topics[0] } : null;
+  })();
 
   useEffect(() => {
     if (topic && !readMap[topic.id]) {
@@ -66,6 +86,37 @@ function TopicPage() {
           </div>
 
           <div className="mt-8 space-y-4 leading-7 text-slate-700 dark:text-slate-200" dangerouslySetInnerHTML={{ __html: topic.content }} />
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-3">
+              {previousTopicInfo && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/topic/${previousTopicInfo.chapter.id}/${previousTopicInfo.topic.id}`)}
+                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                >
+                  <ArrowLeft size={16} /> Previous Topic
+                </button>
+              )}
+
+              {nextTopicInfo && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/topic/${nextTopicInfo.chapter.id}/${nextTopicInfo.topic.id}`)}
+                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                >
+                  Next Topic <ArrowRight size={16} />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+            >
+              Back to dashboard
+            </button>
+          </div>
         </div>
       </div>
     </div>
