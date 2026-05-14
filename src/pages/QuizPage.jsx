@@ -60,35 +60,51 @@ function QuizPage() {
             }}
             className="space-y-6"
           >
-            {quiz.questions.map((question, index) => (
-              <div key={index} className="rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950 sm:p-5">
-                <p className="break-words text-base font-semibold text-slate-900 dark:text-slate-100">{index + 1}. {question.question}</p>
-                <div className="mt-4 space-y-3">
-                  {question.options.map((option, optionIndex) => {
-                    const selected = answers[index] === optionIndex;
-                    const isCorrect = submitted && question.answerIndex === optionIndex;
-                    const isWrong = submitted && selected && question.answerIndex !== optionIndex;
-                    return (
-                      <label
-                        key={optionIndex}
-                        className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 transition ${
-                          selected ? 'border-sky-500 bg-sky-50 dark:border-sky-500 dark:bg-sky-950/40' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'
-                        } ${isCorrect ? 'border-emerald-500 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/40' : ''} ${isWrong ? 'border-rose-500 bg-rose-50 dark:border-rose-500 dark:bg-rose-950/40' : ''}`}
-                      >
-                        <input
-                          type="radio"
-                          name={`question-${index}`}
-                          checked={selected}
-                          onChange={() => setAnswers((prev) => ({ ...prev, [index]: optionIndex }))}
-                          className="mt-0.5 h-4 w-4 shrink-0 rounded-full border-slate-400 text-sky-600 focus:ring-sky-500"
-                        />
-                        <span className="min-w-0 break-words text-sm text-slate-800 dark:text-slate-100">{option}</span>
-                      </label>
-                    );
-                  })}
+            {quiz.questions.map((question, index) => {
+              const selectedAnswer = answers[index];
+              const answeredIncorrectly = submitted && selectedAnswer !== undefined && selectedAnswer !== question.answerIndex;
+              const correctAnswer = question.options[question.answerIndex];
+
+              return (
+                <div key={index} className="rounded-3xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950 sm:p-5">
+                  <p className="break-words text-base font-semibold text-slate-900 dark:text-slate-100">{index + 1}. {question.question}</p>
+                  <div className="mt-4 space-y-3">
+                    {question.options.map((option, optionIndex) => {
+                      const selected = selectedAnswer === optionIndex;
+                      const isCorrect = submitted && question.answerIndex === optionIndex;
+                      const isWrong = submitted && selected && question.answerIndex !== optionIndex;
+                      return (
+                        <label
+                          key={optionIndex}
+                          className={`flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 transition ${
+                            selected ? 'border-sky-500 bg-sky-50 dark:border-sky-500 dark:bg-sky-950/40' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'
+                          } ${isCorrect ? 'border-emerald-500 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-950/40' : ''} ${isWrong ? 'border-rose-500 bg-rose-50 dark:border-rose-500 dark:bg-rose-950/40' : ''}`}
+                        >
+                          <input
+                            type="radio"
+                            name={`question-${index}`}
+                            checked={selected}
+                            onChange={() => setAnswers((prev) => ({ ...prev, [index]: optionIndex }))}
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded-full border-slate-400 text-sky-600 focus:ring-sky-500"
+                          />
+                          <span className="min-w-0 flex-1 break-words text-sm text-slate-800 dark:text-slate-100">{option}</span>
+                          {isCorrect && (
+                            <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-900/70 dark:text-emerald-200">
+                              Correct answer
+                            </span>
+                          )}
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {answeredIncorrectly && (
+                    <p className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+                      Correct answer: {correctAnswer}
+                    </p>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
